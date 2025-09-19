@@ -6,9 +6,13 @@ def total_salary(path):
         with open(Path(path), 'r') as file:
             salary_list = [(name, salary) for line in file for name, salary in [line.strip().split(',')]]
             counter = len(salary_list)
-            total_salary = sum(int(salary) for _, salary in salary_list)
-            return f'Загальна сума заробітної плати: {total_salary}, Середня заробітна плата: {total_salary//counter}'
-    except: 
+
+            if counter == 0:
+                return 'У файлі нема даних для обробки!'
+
+            total_salary = sum(float(salary) for _, salary in salary_list)
+            return f'Загальна сума заробітної плати: {total_salary:.0f}, Середня заробітна плата: {total_salary//counter:.0f}'
+    except Exception as e: 
         return f"The file is not valid!"
    
     

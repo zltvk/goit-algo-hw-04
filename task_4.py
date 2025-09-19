@@ -31,6 +31,14 @@ def show_phone(args, contacts):
         return "Contact not found"
     else:
         return contacts[name]
+    
+# Show all
+
+def show_all(contacts):
+    result = []
+    for name, phone in contacts.items():
+        result.append(f'{name} : {phone}')
+    return '\n'.join(result) if result else "No contacts found!"
 
 # Handle all command
 
@@ -57,8 +65,7 @@ def main():
             print(show_phone(args, contacts))
         
         elif command == "all":
-            for name, phone in contacts.items():
-                print(name, ':', phone)
+            print(show_all(contacts))
             
         else:
             print("Invalid command.")

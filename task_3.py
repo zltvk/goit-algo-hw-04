@@ -21,14 +21,15 @@ if not path.is_dir():
 
 # Function
 
-def parse_folder(path):
+def parse_folder(path, level=0):
     try:
         for i in path.iterdir(): 
+            indent ='   ' * level
             if i.is_dir():
-                print(f"{Fore.BLUE}{Style.BRIGHT}{i}{Style.RESET_ALL}")
-                parse_folder(i)
+                print(f"{indent}{Fore.BLUE}{Style.BRIGHT}{i.name}{Style.RESET_ALL}")
+                parse_folder(i, level+1)
             if i.is_file():
-                print(f"    {Fore.GREEN}{i}{Style.RESET_ALL}")
+                print(f"{indent}{Fore.GREEN}{i.name}{Style.RESET_ALL}")
     except FileNotFoundError:
         print(f'Такий шлях не існує! {path} ')
         exit()
